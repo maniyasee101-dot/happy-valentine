@@ -1,0 +1,91 @@
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Valentine ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>❤️ Happy Valentine’s Day ❤️</h1>
+  <p>To my Darling (saabuu) 🌹</p>
+  <p>You are my favorite person forever 💖</p>
+
+  <p>Will you be my Valentine? 💍</p>
+
+  <button class="yes" onclick="yesLove()">Yes 😍</button>
+  <button class="no" onclick="noLove()">Of course 😘</button>
+
+  <div id="result"></div>
+  <div id="letter"></div>
+
+  <div class="gallery">
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+    <img src="photo3.jpg" alt="Memory 3">
+  </div>
+
+  <audio id="myAudio" loop>
+  <source src="music.mp3.mp4" type="audio/mp4">
+</audio>
+<script>
+    // Audio fix: Browsers need a click to play music
+    function playMusic() {
+      const audio = document.getElementById("myAudio");
+      const gallery = document.querySelector(".gallery");
+
+      // This starts the music
+      audio.play().catch(error => console.log("Autoplay blocked: " + error));
+      
+      // This makes the photos appear when music starts
+      gallery.style.display = "flex"; 
+    }
+
+    function yesLove() {
+      document.getElementById("result").innerHTML = "Yaaaay 😍❤️ I Love You Darling (saabuu) Forever ♾️💖";
+      playMusic();
+      startTyping();
+    }
+
+    function noLove() {
+      document.getElementById("result").innerHTML = "Haha 😘 You are already mine 💍❤️";
+      playMusic();
+      startTyping();
+    }
+
+    const text = "My Darling (saabuu),\n\nEvery moment with you feels magical. Your smile is my peace, your voice is my happiness, and your love is my strength.\n\nI promise to choose you every single day. I love you more than words can say ❤️";
+    let i = 0;
+    let isTyping = false;
+
+    function startTyping() {
+      if (!isTyping) {
+        i = 0;
+        document.getElementById("letter").innerHTML = "";
+        isTyping = true;
+        typeLetter();
+      }
+    }
+
+    function typeLetter() {
+      if (i < text.length) {
+        let char = text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+        document.getElementById("letter").innerHTML += char;
+        i++;
+        setTimeout(typeLetter, 50);
+      } else {
+        isTyping = false;
+      }
+    }
+
+    // Hearts animation
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 30 + 20 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  </script>
+</body>
+</html>
